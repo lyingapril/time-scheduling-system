@@ -1,0 +1,59 @@
+<div class="p-6">
+    <!-- 页面标题和操作区 -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+        <div>
+            <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-semibold text-gray-800">张明的时间安排</h2>
+            <p class="text-gray-500 mt-1">查看和管理预约时间</p>
+        </div>
+        
+        <div class="flex mt-4 md:mt-0 space-x-3">
+            <div class="relative">
+                <button id="prev-week" class="px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center">
+                    <i class="fa fa-chevron-left mr-1"></i>
+                    <span>上一周</span>
+                </button>
+            </div>
+            
+            <div class="relative">
+                <button id="current-week" class="px-4 py-2 bg-primary text-white rounded-lg shadow-sm hover:bg-primary/90 transition-colors">
+                    本周
+                </button>
+            </div>
+            
+            <div class="relative">
+                <button id="next-week" class="px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition-colors flex items-center">
+                    <span>下一周</span>
+                    <i class="fa fa-chevron-right ml-1"></i>
+                </button>
+            </div>
+            
+            <div class="relative ml-auto">
+                <button id="settings-btn" class="px-3 py-2 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50 transition-colors">
+                    <i class="fa fa-sliders mr-1"></i>
+                    <span class="hidden sm:inline">我的时间设置</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 时间网格容器 -->
+    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <!-- 星期标题行 -->
+        <!-- <div class="grid grid-cols-7 border-b border-gray-200">
+            
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周一</div>
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周二</div>
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周三</div>
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周四</div>
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周五</div>
+            <div class="col-span-1 p-3 text-center font-medium border-r border-gray-200">周六</div>
+            <div class="col-span-1 p-3 text-center font-medium">周日</div>
+        </div> -->
+        
+        <!-- 时间网格内容 -->
+        <div id="time-grid" class="grid grid-cols-7 auto-rows-fr">
+            <!-- 时间行将由JavaScript动态生成 -->
+        </div>
+    </div>
+</div>
+    

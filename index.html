@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间预约系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="font-inter bg-gray-50 text-dark antialiased">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 顶部导航栏 -->
+        <div id="header-container"></div>
+        
+        <!-- 用户菜单下拉框 -->
+        <div id="user-menu-container"></div>
+        
+        <!-- 侧边栏 -->
+        <div id="sidebar-container"></div>
+        
+        <!-- 主内容区 -->
+        <main id="main-content" class="flex-1 lg:ml-64 pt-16 pb-6 overflow-x-auto">
+            <!-- 主内容将通过JavaScript加载 -->
+        </main>
+        
+        <!-- 预约弹窗 -->
+        <div id="booking-modal-container"></div>
+        
+        <!-- 时间设置面板 -->
+        <div id="settings-panel-container"></div>
+    </div>
+
+    <!-- 引入组件 -->
+    <script src="settings-panel.js"></script>
+    <!-- 工具函数 -->
+    <script src="utils.js"></script>
+    <!-- 数据模型 -->
+    <script src="data.js"></script>
+    <!-- 主逻辑 -->
+    <script src="app.js"></script>
+    <!-- 组件加载脚本 -->
+    <script>
+        // 加载所有组件
+        async function loadComponents() {
+            try {
+                // 加载头部导航
+                const headerResponse = await fetch('components/header.html');
+                document.getElementById('header-container').innerHTML = await headerResponse.text();
+                
+                // 加载用户菜单
+                const userMenuResponse = await fetch('components/user-menu.html');
+                document.getElementById('user-menu-container').innerHTML = await userMenuResponse.text();
+                
+                // 加载侧边栏
+                const sidebarResponse = await fetch('components/sidebar.html');
+                document.getElementById('sidebar-container').innerHTML = await sidebarResponse.text();
+                
+                // 加载主内容
+                const mainContentResponse = await fetch('components/main-content.html');
+                document.getElementById('main-content').innerHTML = await mainContentResponse.text();
+                
+                // 加载预约弹窗
+                const bookingModalResponse = await fetch('components/booking-modal.html');
+                document.getElementById('booking-modal-container').innerHTML = await bookingModalResponse.text();
+                
+                // 加载设置面板
+                const settingsPanelResponse = await fetch('components/settings-panel.html');
+                document.getElementById('settings-panel-container').innerHTML = await settingsPanelResponse.text();
+                
+                // 初始化应用
+                initApp();
+            } catch (error) {
+                console.error('Failed to load components:', error);
+            }
+        }
+        
+        // 页面加载完成后加载组件
+        document.addEventListener('DOMContentLoaded', loadComponents);
+    </script>
+</body>
+</html>
+    
